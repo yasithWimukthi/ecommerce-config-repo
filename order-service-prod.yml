@@ -1,0 +1,41 @@
+# Production specific overrides for Order Service
+server:
+  port: 8082
+
+logging:
+  level:
+    com.ecommerce.orderservice: INFO
+    org.springframework.web: WARN
+    root: WARN
+
+spring:
+  jpa:
+    show-sql: false
+  datasource:
+    # Production database configuration
+    url: jdbc:postgresql://localhost:5432/orderdb
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:order_user}
+    password: ${DB_PASSWORD:secure_password}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+
+# Production circuit breaker settings
+resilience4j:
+  circuitbreaker:
+    instances:
+      product-service:
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 60s
+      user-service:
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 60s
+
+# Production service URLs will be resolved by Eureka
+# No need to override services.*.url in production

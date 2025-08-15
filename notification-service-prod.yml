@@ -1,0 +1,42 @@
+# Production specific overrides for Notification Service
+logging:
+  level:
+    com.ecommerce.notificationservice: INFO
+    org.springframework.web: WARN
+    root: WARN
+
+# Production notification settings
+notification:
+  email:
+    enabled: true
+    smtp:
+      host: ${SMTP_HOST:smtp.gmail.com}
+      port: ${SMTP_PORT:587}
+      username: ${EMAIL_USERNAME}
+      password: ${EMAIL_PASSWORD}
+      ssl: true
+      auth: true
+  sms:
+    enabled: true
+    provider: twilio
+    api-key: ${SMS_API_KEY}
+    api-secret: ${SMS_API_SECRET}
+    from-number: ${SMS_FROM_NUMBER}
+
+# Production rate limiting
+rate-limiting:
+  email:
+    per-user-per-hour: 10
+    per-user-per-day: 50
+  sms:
+    per-user-per-hour: 5
+    per-user-per-day: 20
+
+# Retry configuration for failed notifications
+retry:
+  email:
+    max-attempts: 3
+    backoff-delay: 5000  # 5 seconds
+  sms:
+    max-attempts: 2
+    backoff-delay: 3000  # 3 seconds

@@ -1,0 +1,23 @@
+# Production specific overrides
+server:
+  port: 8081
+
+logging:
+  level:
+    com.ecommerce.productservice: INFO
+    org.springframework.web: WARN
+
+spring:
+  jpa:
+    show-sql: false
+  datasource:
+    # In production, use real database
+    url: jdbc:postgresql://localhost:5432/productdb
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:product_user}
+    password: ${DB_PASSWORD:secure_password}
+
+app:
+  product:
+    cache-ttl: 600  # Longer cache in prod
+    debug-mode: false

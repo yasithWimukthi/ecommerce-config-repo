@@ -1,0 +1,25 @@
+# Development specific overrides for Notification Service
+logging:
+  level:
+    com.ecommerce.notificationservice: DEBUG
+    org.springframework.web: DEBUG
+
+# Mock notifications in development
+notification:
+  email:
+    enabled: false  # Disable real emails in dev
+    mock: true      # Use mock email service
+  sms:
+    enabled: false  # Disable real SMS in dev
+    mock: true      # Use mock SMS service
+
+# Development notification settings
+mock:
+  email:
+    log-to-console: true
+    save-to-file: true
+    file-path: "/tmp/dev-emails.log"
+  sms:
+    log-to-console: true
+    save-to-file: true
+    file-path: "/tmp/dev-sms.log"

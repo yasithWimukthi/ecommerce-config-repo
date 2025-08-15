@@ -1,0 +1,56 @@
+# Production specific overrides for User Service
+server:
+  port: 8083
+
+logging:
+  level:
+    com.ecommerce.userservice: INFO
+    org.springframework.web: WARN
+    org.springframework.security: INFO
+    root: WARN
+
+spring:
+  jpa:
+    show-sql: false
+  datasource:
+    # Production database configuration
+    url: jdbc:postgresql://localhost:5432/userdb
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:user_user}
+    password: ${DB_PASSWORD:secure_password}
+    hikari:
+      maximum-pool-size: 15
+      minimum-idle: 5
+      connection-timeout: 30000
+
+# Production JWT settings
+jwt:
+  secret: ${JWT_SECRET}  # Must be provided via environment variable
+  expiration: 86400000   # 24 hours in production
+
+# CORS settings for production
+cors:
+  allowed-origins:
+    - https://ecommerce.yourdomain.com
+    - https://admin.yourdomain.com
+  allowed-methods:
+    - GET
+    - POST
+    - PUT
+    - DELETE
+  allowed-headers:
+    - Content-Type
+    - Authorization
+
+# Additional security settings for production
+security:
+  password:
+    min-length: 12
+    require-special-chars: true
+    require-numbers: true
+    require-uppercase: true
+  session:
+    timeout: 1800  # 30 minutes
+  rate-limiting:
+    login-attempts: 5
+    lockout-duration: 900  # 15 minutes
